@@ -1,0 +1,351 @@
+/* ===== Pagina de Login (usa la base de style.css) ===== */
+
+.login {
+    position: relative;
+    min-height: 100vh;
+    padding: 120px 8% 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 3rem;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 15% 25%, rgba(0, 255, 255, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 75%, rgba(168, 85, 247, 0.18), transparent 45%),
+        #0a0f24;
+}
+
+/* misma cuadricula tecnologica que la seccion de inicio */
+.login::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(0, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(circle at center, black 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(circle at center, black 30%, transparent 75%);
+    pointer-events: none;
+}
+
+/* ----- Columna de bienvenida ----- */
+.login-bienvenida {
+    position: relative;
+    z-index: 1;
+    animation: aparecer 0.9s ease-out both;
+}
+
+.login-titulo {
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 800;
+    line-height: 1.15;
+    color: #f8fafc;
+    margin-bottom: 1.2rem;
+}
+
+.login-titulo span {
+    background: linear-gradient(90deg, #00ffff, #3b82f6, #a855f7, #ec4899, #00ffff);
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: brilloNombre 6s linear infinite;
+}
+
+.login-texto {
+    max-width: 480px;
+    font-size: 1.05rem;
+    color: #94a3b8;
+}
+
+/* las figuras aqui van en fila, no flotando sobre una foto */
+.login-figuras {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.2rem;
+}
+
+.login-figuras .figura {
+    position: relative;
+    inset: auto;
+}
+
+/* ----- Tarjeta del formulario ----- */
+.login-form {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 440px;
+    justify-self: center;
+    text-align: left;
+    animation: aparecer 0.9s ease-out 0.15s both;
+}
+
+.login-avatar {
+    width: 72px;
+    height: 72px;
+    margin: -0.4rem auto 0.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    color: #0a0f24;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #00ffff, #a855f7);
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.35), 0 0 40px rgba(168, 85, 247, 0.3);
+}
+
+/* input con icono a la izquierda */
+.campo-icono {
+    position: relative;
+}
+
+.campo-icono > i {
+    position: absolute;
+    top: 50%;
+    left: 1rem;
+    transform: translateY(-50%);
+    color: #64748b;
+    pointer-events: none;
+    transition: color 0.3s ease;
+}
+
+.campo-icono input {
+    padding-left: 2.8rem;
+}
+
+.campo-icono input.con-ojo {
+    padding-right: 3rem;
+}
+
+.campo-icono:focus-within > i {
+    color: aqua;
+}
+
+/* campo con error */
+.campo input.invalido {
+    border-color: #f87171;
+    box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.15);
+}
+
+/* boton mostrar / ocultar contraseña */
+.btn-ver {
+    position: absolute;
+    top: 50%;
+    right: 0.6rem;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    transition: color 0.3s ease, background 0.3s ease;
+}
+
+.btn-ver:hover {
+    color: aqua;
+    background: rgba(0, 255, 255, 0.08);
+}
+
+.btn-ver:focus-visible {
+    outline: 2px solid aqua;
+    outline-offset: 2px;
+}
+
+/* recordarme + olvidaste contraseña */
+.login-opciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    font-size: 0.9rem;
+}
+
+.recordarme {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #cbd5e1;
+    cursor: pointer;
+}
+
+.recordarme input {
+    width: 17px;
+    height: 17px;
+    accent-color: #a855f7;
+    cursor: pointer;
+}
+
+.enlace-login {
+    color: #67e8f9;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.enlace-login:hover {
+    color: #f9a8d4;
+    text-decoration: underline;
+}
+
+/* boton de entrar ocupa todo el ancho */
+.btn-login {
+    align-self: stretch;
+    justify-content: center;
+}
+
+.btn-login:hover i {
+    transform: translateX(5px);
+}
+
+.login-registro {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #94a3b8;
+}
+
+.login-regresar {
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: #a5b4fc;
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.login-regresar:hover {
+    color: aqua;
+    transform: translateX(-4px);
+}
+
+/* ----- Pestañas: Iniciar sesion / Registrarse ----- */
+.login-tabs {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0.3rem;
+    border-radius: 999px;
+    background: rgba(99, 102, 241, 0.12);
+    border: 1px solid rgba(139, 92, 246, 0.35);
+}
+
+/* pastilla que se desliza bajo la pestaña activa */
+.login-tabs::before {
+    content: '';
+    position: absolute;
+    top: 0.3rem;
+    bottom: 0.3rem;
+    left: 0.3rem;
+    width: calc(50% - 0.3rem);
+    border-radius: 999px;
+    background: linear-gradient(135deg, #00ffff, #a855f7);
+    box-shadow: 0 0 18px rgba(0, 255, 255, 0.3);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.login-form[data-pestana="registro"] .login-tabs::before {
+    transform: translateX(100%);
+}
+
+.login-tab {
+    position: relative;
+    z-index: 1;
+    padding: 0.65rem 0.5rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #cbd5e1;
+    cursor: pointer;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    transition: color 0.3s ease;
+}
+
+.login-tab[aria-selected="true"] {
+    color: #0a0f24;
+}
+
+.login-tab:focus-visible {
+    outline: 2px solid aqua;
+    outline-offset: 2px;
+}
+
+/* cada formulario se acomoda igual que la tarjeta */
+.login-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    animation: aparecer 0.4s ease-out both;
+}
+
+.login-panel[hidden] {
+    display: none;
+}
+
+/* errores que manda PHP */
+.login-errores {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    background: rgba(248, 113, 113, 0.1);
+    border: 1px solid rgba(248, 113, 113, 0.4);
+}
+
+/* ----- Responsivo ----- */
+@media (max-width: 900px) {
+    .login {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 110px 6% 70px;
+        gap: 2.5rem;
+    }
+
+    .login-texto {
+        margin: 0 auto;
+    }
+
+    .login-figuras {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 600px) {
+    .login-figuras {
+        display: none;
+    }
+
+    .login-form {
+        padding: 1.6rem 1.2rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .login-bienvenida,
+    .login-form,
+    .login-panel,
+    .login-titulo span {
+        animation: none;
+    }
+
+    .login-tabs::before {
+        transition: none;
+    }
+}
+
+/* aviso verde (p. ej. "Cerraste sesion correctamente") */
+.login-errores.login-aviso {
+    background: rgba(74, 222, 128, 0.08);
+    border-color: rgba(74, 222, 128, 0.4);
+}

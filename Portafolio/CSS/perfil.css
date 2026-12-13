@@ -1,0 +1,138 @@
+/* ===== Perfil y pagina 403 (usa la base de style.css y login.css) ===== */
+
+.perfil-accesos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.perfil-accesos .btn-enviar {
+    margin-top: 0;
+    text-decoration: none;
+}
+
+.btn-secundario {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.9rem 1.8rem;
+    font-weight: 600;
+    color: #f0abfc;
+    text-decoration: none;
+    border-radius: 50px;
+    border: 1px solid rgba(217, 70, 239, 0.5);
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.btn-secundario:hover {
+    background: rgba(217, 70, 239, 0.12);
+    transform: translateY(-3px);
+}
+
+/* lista de datos de la cuenta */
+.perfil-datos {
+    display: flex;
+    flex-direction: column;
+}
+
+.perfil-datos > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(99, 102, 241, 0.18);
+}
+
+.perfil-datos > div:last-child {
+    border-bottom: none;
+}
+
+.perfil-datos dt {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #a5b4fc;
+}
+
+.perfil-datos dt i {
+    width: 16px;
+    color: #67e8f9;
+}
+
+.perfil-datos dd {
+    color: #e2e8f0;
+    text-align: right;
+    word-break: break-all;
+}
+
+.perfil-rol,
+.perfil-activo {
+    display: inline-block;
+    padding: 0.2rem 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-radius: 999px;
+}
+
+.perfil-rol.rol-1 { color: #f0abfc; background: rgba(217, 70, 239, 0.15); border: 1px solid rgba(217, 70, 239, 0.4); }
+.perfil-rol.rol-2 { color: #93c5fd; background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.4); }
+.perfil-activo    { color: #4ade80; background: rgba(74, 222, 128, 0.12); border: 1px solid rgba(74, 222, 128, 0.4); }
+
+.perfil-salir {
+    color: #f87171;
+}
+
+/* ----- Pagina 403 ----- */
+.pagina-centrada {
+    grid-template-columns: 1fr;
+}
+
+.tarjeta-aviso {
+    align-items: center;
+    text-align: center;
+}
+
+.tarjeta-aviso .login-texto {
+    margin: 0 auto;
+}
+
+.tarjeta-aviso .btn-enviar {
+    text-decoration: none;
+}
+
+.avatar-prohibido {
+    background: linear-gradient(135deg, #f87171, #ec4899);
+    box-shadow: 0 0 25px rgba(248, 113, 113, 0.45);
+}
+
+.codigo-error {
+    font-family: 'Fredoka', 'Poppins', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1;
+    background: linear-gradient(90deg, #f87171, #ec4899, #a855f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+@media (max-width: 900px) {
+    .perfil-accesos {
+        justify-content: center;
+    }
+}
+
+/* aviso de redireccion automatica en la pagina 403 */
+.aviso-redireccion {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: #fbbf24;
+}

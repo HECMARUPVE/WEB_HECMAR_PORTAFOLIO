@@ -1,0 +1,574 @@
+/* ===== Panel de administrador (usa la base de style.css y login.css) ===== */
+
+.admin {
+    position: relative;
+    min-height: 100vh;
+    padding: 115px 4% 60px;
+    background:
+        radial-gradient(circle at 10% 20%, rgba(0, 255, 255, 0.1), transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(168, 85, 247, 0.15), transparent 45%),
+        #0a0f24;
+}
+
+.admin-encabezado {
+    margin-bottom: 1.8rem;
+}
+
+.admin-encabezado .login-titulo {
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    margin-bottom: 0.8rem;
+}
+
+/* contadores */
+.admin-resumen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    list-style: none;
+}
+
+.admin-resumen li {
+    padding: 0.45rem 1rem;
+    font-size: 0.9rem;
+    color: #94a3b8;
+    border-radius: 999px;
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.25);
+}
+
+.admin-resumen strong {
+    color: #67e8f9;
+    font-weight: 700;
+}
+
+/* avisos de exito / error */
+.admin-aviso {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    margin-bottom: 1.5rem;
+    padding: 0.85rem 1.1rem;
+    border-radius: 14px;
+    font-weight: 500;
+    animation: aparecer 0.4s ease-out both;
+}
+
+.admin-aviso.exito {
+    color: #4ade80;
+    background: rgba(74, 222, 128, 0.08);
+    border: 1px solid rgba(74, 222, 128, 0.35);
+}
+
+.admin-aviso.error {
+    color: #f87171;
+    background: rgba(248, 113, 113, 0.1);
+    border: 1px solid rgba(248, 113, 113, 0.4);
+}
+
+/* ----- Distribucion: formulario a la izquierda, tabla a la derecha ----- */
+.admin-grid {
+    display: grid;
+    grid-template-columns: minmax(300px, 360px) 1fr;
+    gap: 1.8rem;
+    align-items: start;
+}
+
+.admin-form {
+    position: sticky;
+    top: 95px;
+}
+
+.admin-form .contacto-subtitulo,
+.admin-tabla-tarjeta .contacto-subtitulo,
+.admin-modal .contacto-subtitulo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.2rem;
+}
+
+.admin-fila {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem;
+}
+
+/* selects con el mismo estilo que los inputs */
+.campo select {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: #e2e8f0;
+    cursor: pointer;
+    border-radius: 14px;
+    background: rgba(10, 15, 36, 0.8);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.campo select:focus {
+    border-color: aqua;
+    box-shadow: 0 0 0 3px rgba(0, 255, 255, 0.15);
+}
+
+.campo select option {
+    background: #0d1232;
+}
+
+.admin-nota {
+    font-size: 0.8rem;
+    color: #fbbf24;
+}
+
+/* ----- Tarjeta de la tabla ----- */
+.admin-tabla-tarjeta {
+    min-width: 0;          /* deja que la tabla haga scroll en vez de desbordar la cuadricula */
+}
+
+.admin-tabla-cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+/* buscador */
+.admin-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+.admin-buscar {
+    flex: 0 1 260px;
+}
+
+/* ----- Paginacion ----- */
+.admin-paginacion {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem;
+}
+
+.admin-pag-info {
+    font-size: 0.88rem;
+    color: #94a3b8;
+}
+
+.admin-pag-info strong {
+    color: #e2e8f0;
+    font-weight: 600;
+}
+
+.paginas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.pagina {
+    min-width: 38px;
+    height: 38px;
+    padding: 0 0.6rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #cbd5e1;
+    text-decoration: none;
+    border-radius: 10px;
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    background: rgba(10, 15, 36, 0.6);
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+a.pagina:hover {
+    color: aqua;
+    border-color: aqua;
+    transform: translateY(-2px);
+}
+
+a.pagina:focus-visible {
+    outline: 2px solid aqua;
+    outline-offset: 2px;
+}
+
+.pagina.actual {
+    color: #0a0f24;
+    border-color: transparent;
+    background: linear-gradient(135deg, #00ffff, #a855f7);
+    box-shadow: 0 0 14px rgba(0, 255, 255, 0.3);
+}
+
+.pagina.puntos {
+    min-width: auto;
+    border: none;
+    background: none;
+    color: #64748b;
+}
+
+.pagina.deshabilitada {
+    opacity: 0.35;
+}
+
+.admin-vacio a {
+    color: #67e8f9;
+}
+
+.admin-buscar input {
+    width: 100%;
+    padding: 0.6rem 1rem 0.6rem 2.6rem;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: #e2e8f0;
+    border-radius: 999px;
+    background: rgba(10, 15, 36, 0.8);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    outline: none;
+}
+
+.admin-buscar input:focus {
+    border-color: aqua;
+}
+
+.admin-tabla-scroll {
+    overflow-x: auto;
+    border-radius: 14px;
+    border: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+.admin-tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.admin-tabla th {
+    padding: 0.85rem 0.9rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #a5b4fc;
+    background: rgba(99, 102, 241, 0.12);
+}
+
+.admin-tabla td {
+    padding: 0.8rem 0.9rem;
+    vertical-align: middle;
+    border-top: 1px solid rgba(99, 102, 241, 0.15);
+}
+
+.admin-tabla tbody tr {
+    transition: background 0.25s ease;
+}
+
+.admin-tabla tbody tr:hover {
+    background: rgba(139, 92, 246, 0.08);
+}
+
+/* usuario desactivado: se atenuan sus datos (no el switch ni los botones) */
+.admin-tabla tr.inactivo td:nth-child(-n+4) {
+    opacity: 0.55;
+}
+
+.admin-correo {
+    color: #cbd5e1;
+    word-break: break-all;
+}
+
+.admin-vacio {
+    padding: 2rem 1rem !important;
+    text-align: center;
+    color: #64748b;
+}
+
+.etiqueta-yo {
+    margin-left: 0.35rem;
+    padding: 0.1rem 0.5rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #0a0f24;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #00ffff, #a855f7);
+}
+
+/* etiquetas de rol y estado */
+.pill {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+    border-radius: 999px;
+}
+
+.pill.rol-1 {
+    color: #f0abfc;
+    background: rgba(217, 70, 239, 0.15);
+    border: 1px solid rgba(217, 70, 239, 0.4);
+}
+
+.pill.rol-2 {
+    color: #93c5fd;
+    background: rgba(59, 130, 246, 0.15);
+    border: 1px solid rgba(59, 130, 246, 0.4);
+}
+
+/* ----- Switch de estado (verde = activo, rojo = desactivado) ----- */
+.form-switch {
+    display: inline-flex;
+}
+
+.switch {
+    position: relative;
+    width: 52px;
+    height: 28px;
+    flex-shrink: 0;
+    padding: 0;
+    cursor: pointer;
+    border-radius: 999px;
+    /* desactivado: rojo */
+    border: 1px solid rgba(248, 113, 113, 0.7);
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    box-shadow: 0 0 12px rgba(248, 113, 113, 0.4);
+    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.switch-bola {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background 0.3s ease;
+}
+
+.switch[aria-checked="true"] {
+    border-color: rgba(74, 222, 128, 0.7);
+    background: linear-gradient(135deg, #22c55e, #10b981);
+    box-shadow: 0 0 12px rgba(74, 222, 128, 0.4);
+}
+
+.switch[aria-checked="true"] .switch-bola {
+    transform: translateX(24px);
+    background: #fff;
+}
+
+.switch:hover:not(:disabled) {
+    border-color: aqua;
+}
+
+.switch:focus-visible {
+    outline: 2px solid aqua;
+    outline-offset: 3px;
+}
+
+.switch:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ----- Botones de accion ----- */
+.admin-acciones {
+    display: flex;
+    gap: 0.45rem;
+}
+
+.admin-acciones form {
+    display: contents;
+}
+
+.btn-accion {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.8rem;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    border-radius: 10px;
+    background: transparent;
+    transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.btn-accion:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.btn-accion:focus-visible {
+    outline: 2px solid aqua;
+    outline-offset: 2px;
+}
+
+.btn-accion:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+
+.btn-accion.editar { color: #67e8f9; border: 1px solid rgba(103, 232, 249, 0.45); }
+.btn-accion.editar:hover { background: rgba(103, 232, 249, 0.15); }
+
+.btn-accion.eliminar { color: #f87171; border: 1px solid rgba(248, 113, 113, 0.45); }
+.btn-accion.eliminar:hover:not(:disabled) { background: rgba(248, 113, 113, 0.15); }
+
+.btn-accion.cancelar { color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.4); padding: 0.85rem 1.4rem; font-size: 0.95rem; }
+.btn-accion.cancelar:hover { background: rgba(148, 163, 184, 0.12); }
+
+/* ----- Ventana de edicion ----- */
+/* .contacto-form le pone display:flex; sin esto la ventana se veria aun cerrada */
+.admin-modal:not([open]) {
+    display: none;
+}
+
+.admin-modal {
+    width: min(460px, 92vw);
+    max-height: 90vh;
+    overflow-y: auto;
+    color: #e2e8f0;
+    background: #0d1232;
+}
+
+/* abierta: centrada en la pantalla, encima de todo */
+.admin-modal[open] {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    height: fit-content;
+    animation: aparecer 0.3s ease-out both;
+}
+
+.admin-modal::backdrop {
+    background: rgba(5, 8, 22, 0.75);
+    backdrop-filter: blur(4px);
+}
+
+.admin-modal-botones {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.admin-modal-botones .btn-enviar {
+    margin-top: 0;
+}
+
+/* ----- Responsivo ----- */
+/* en laptops chicas los botones muestran solo el icono */
+@media (max-width: 1280px) {
+    .btn-accion span { display: none; }
+    .btn-accion { padding: 0.5rem 0.65rem; }
+}
+
+/* tablet y celular: el formulario sube y la tabla queda debajo */
+@media (max-width: 950px) {
+    .admin-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-form {
+        position: static;
+    }
+}
+
+/* celular: cada usuario se ve como tarjeta */
+@media (max-width: 640px) {
+    .admin {
+        padding: 100px 4% 50px;
+    }
+
+    .admin-fila {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-filtros,
+    .admin-buscar {
+        flex-basis: 100%;
+    }
+
+    .admin-buscar {
+        flex: 1 1 auto;
+    }
+
+    .admin-paginacion {
+        flex-direction: column;
+    }
+
+    .admin-tabla-scroll {
+        border: none;
+    }
+
+    .admin-tabla thead {
+        display: none;
+    }
+
+    .admin-tabla tbody tr {
+        display: block;
+        margin-bottom: 0.9rem;
+        padding: 0.6rem 0.9rem;
+        border-radius: 14px;
+        border: 1px solid rgba(99, 102, 241, 0.25);
+    }
+
+    .admin-tabla tbody tr[hidden] {
+        display: none;
+    }
+
+    .admin-tabla td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.45rem 0;
+        border: none;
+        text-align: right;
+    }
+
+    .admin-tabla td::before {
+        content: attr(data-label);
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: #a5b4fc;
+        text-align: left;
+    }
+
+    .admin-tabla td.admin-vacio {
+        display: block;
+    }
+
+    .admin-tabla td.admin-vacio::before {
+        content: none;
+    }
+
+    .btn-accion span { display: inline; }
+
+    .admin-acciones {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-aviso,
+    .admin-modal[open] {
+        animation: none;
+    }
+}
